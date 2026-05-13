@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutti - Tu asistente de estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #FF6B9D;
+    --rosa-claro: #FFD6E5;
+    --violeta: #9B6BFF;
+    --violeta-claro: #E8DCFF;
+    --turquesa: #4ECDC4;
+    --turquesa-claro: #C7F0EC;
+    --amarillo: #FFD93D;
+    --naranja: #FF9F43;
+    --verde: #6BCB77;
+    --azul: #4D96FF;
+    --crema: #FFF8F0;
+    --texto: #2D2654;
+    --texto-suave: #5D5478;
+    --sombra: 0 8px 24px rgba(155, 107, 255, 0.15);
+    --sombra-fuerte: 0 12px 32px rgba(155, 107, 255, 0.25);
+    /* Tonos Nutella 🍫 */
+    --chocolate: #5C2E0E;
+    --chocolate-medio: #8B4513;
+    --avellana: #C68B5E;
+    --avellana-claro: #E8C9A8;
+    --crema-nutella: #F5E6D3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #FFE5D0 0%, #F5E6D3 50%, #E8DCFF 100%);
+    background-attachment: fixed;
+    color: var(--texto);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Decoración fondo */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 10%; left: 5%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, var(--amarillo) 0%, transparent 70%);
+    opacity: 0.3;
+    border-radius: 50%;
+    z-index: 0;
+    animation: flotar 8s ease-in-out infinite;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: 10%; right: 5%;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, var(--turquesa) 0%, transparent 70%);
+    opacity: 0.25;
+    border-radius: 50%;
+    z-index: 0;
+    animation: flotar 10s ease-in-out infinite reverse;
+  }
+  @keyframes flotar {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -30px); }
+  }
+
+  .contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER con Nutti */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    border-radius: 32px;
+    padding: 24px 28px;
+    box-shadow: var(--sombra);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 140px; height: 140px;
+    background: var(--amarillo);
+    border-radius: 50%;
+    opacity: 0.2;
+  }
+  .nutti-avatar {
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, var(--avellana) 0%, var(--chocolate-medio) 100%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(92, 46, 14, 0.4);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    animation: latir 3s ease-in-out infinite;
+    overflow: visible;
+  }
+  @keyframes latir {
+    0%, 100% { transform: scale(1) rotate(-2deg); }
+    50% { transform: scale(1.05) rotate(2deg); }
+  }
+  .nutti-avatar svg { width: 92px; height: 92px; }
+  .saludo h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--texto);
+    line-height: 1.1;
+  }
+  .saludo h1 span { color: var(--chocolate-medio); }
+  .saludo p {
+    font-size: 15px;
+    color: var(--texto-suave);
+    margin-top: 4px;
+  }
+
+  /* BURBUJA DE NUTTI */
+  .burbuja-nutti {
+    background: white;
+    border-radius: 24px;
+    padding: 20px 24px;
+    box-shadow: var(--sombra);
+    margin-bottom: 28px;
+    position: relative;
+    border-left: 6px solid var(--chocolate-medio);
+  }
+  .burbuja-nutti p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--texto);
+  }
+  .burbuja-nutti .etiqueta {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--chocolate-medio);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .burbuja-nutti .etiqueta::before {
+    content: '🐿️ ';
+  }
+
+  /* MENÚ DE TEMAS */
+  .seccion-titulo {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .grid-temas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+    margin-bottom: 32px;
+  }
+  .tarjeta-tema {
+    background: white;
+    border-radius: 24px;
+    padding: 22px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--sombra);
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  .tarjeta-tema:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-fuerte);
+    border-color: var(--violeta);
+  }
+  .tarjeta-tema .icono {
+    width: 56px; height: 56px;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+    font-size: 28px;
+  }
+  .tarjeta-tema h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .tarjeta-tema p {
+    font-size: 13px;
+    color: var(--texto-suave);
+    line-height: 1.4;
+  }
+  .tarjeta-tema .estado {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--turquesa-claro);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: var(--turquesa);
+    font-weight: 700;
+  }
+  .tarjeta-tema.completado .estado {
+    background: var(--verde);
+    color: white;
+  }
+
+  /* VISTA DE TEMA */
+  .vista-tema {
+    display: none;
+    background: white;
+    border-radius: 32px;
+    padding: 32px;
+    box-shadow: var(--sombra);
+    animation: aparecer 0.4s ease;
+  }
+  .vista-tema.activo { display: block; }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .volver {
+    background: var(--violeta-claro);
+    color: var(--violeta);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .volver:hover { background: var(--violeta); color: white; }
+  .vista-tema h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--texto);
+  }
+  .vista-tema .subtitulo {
+    color: var(--texto-suave);
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  /* Pestañas dentro de tema */
+  .pestañas {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #f0ecf8;
+    padding-bottom: 0;
+  }
+  .pestaña {
+    background: transparent;
+    border: none;
+    padding: 10px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--texto-suave);
+    cursor: pointer;
+    border-radius: 12px 12px 0 0;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+  }
+  .pestaña.activa {
+    color: var(--violeta);
+    border-bottom-color: var(--violeta);
+    background: var(--violeta-claro);
+  }
+  .panel { display: none; }
+  .panel.activo { display: block; }
+
+  /* CAJA DE ANALOGÍA */
+  .analogia {
+    background: linear-gradient(135deg, var(--amarillo) 0%, var(--naranja) 100%);
+    border-radius: 20px;
+    padding: 20px 22px;
+    margin: 20px 0;
+    color: var(--texto);
+    position: relative;
+    overflow: hidden;
+  }
+  .analogia::before {
+    content: '💡';
+    position: absolute;
+    top: -10px; right: -10px;
+    font-size: 80px;
+    opacity: 0.2;
+  }
+  .analogia .etiqueta-analogia {
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .analogia p { font-size: 16px; line-height: 1.5; font-weight: 600; }
+
+  /* Conceptos */
+  .concepto {
+    background: var(--crema);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--turquesa);
+  }
+  .concepto h4 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    color: var(--violeta);
+    margin-bottom: 6px;
+  }
+  .concepto p { font-size: 15px; line-height: 1.5; color: var(--texto); }
+  .concepto.rosa { border-left-color: var(--rosa); }
+  .concepto.rosa h4 { color: var(--rosa); }
+  .concepto.verde { border-left-color: var(--verde); }
+  .concepto.verde h4 { color: var(--verde); }
+  .concepto.azul { border-left-color: var(--azul); }
+  .concepto.azul h4 { color: var(--azul); }
+
+  /* QUIZ */
+  .quiz-pregunta {
+    background: var(--crema);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .quiz-pregunta .num {
+    display: inline-block;
+    background: var(--violeta);
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 32px;
+    font-weight: 700;
+    margin-right: 10px;
+  }
+  .quiz-pregunta h4 {
+    font-size: 17px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    line-height: 1.4;
+  }
+  .opciones {
+    display: grid;
+    gap: 10px;
+  }
+  .opcion {
+    background: white;
+    border: 2px solid #e8e2f5;
+    border-radius: 14px;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    text-align: left;
+    color: var(--texto);
+    font-weight: 600;
+  }
+  .opcion:hover {
+    border-color: var(--violeta);
+    transform: translateX(4px);
+  }
+  .opcion.correcta {
+    background: #d4f5d4;
+    border-color: var(--verde);
+    color: #2d6e35;
+  }
+  .opcion.incorrecta {
+    background: #ffd6d6;
+    border-color: #ff6b6b;
+    color: #a83232;
+  }
+  .opcion:disabled { cursor: not-allowed; }
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    display: none;
+    font-weight: 600;
+  }
+  .feedback.mostrar { display: block; animation: aparecer 0.3s; }
+  .feedback.bien { background: #d4f5d4; color: #2d6e35; }
+  .feedback.mal { background: #fff0d6; color: #8a5a00; }
+
+  /* FLASHCARDS */
+  .flashcard-container {
+    perspective: 1000px;
+    max-width: 400px;
+    margin: 30px auto;
+    height: 240px;
+  }
+  .flashcard {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+  }
+  .flashcard.volteada { transform: rotateY(180deg); }
+  .flashcard-cara {
+    position: absolute;
+    width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--sombra);
+  }
+  .flashcard-frente {
+    background: linear-gradient(135deg, var(--chocolate-medio), var(--chocolate));
+    color: white;
+  }
+  .flashcard-dorso {
+    background: white;
+    color: var(--texto);
+    transform: rotateY(180deg);
+    border: 3px solid var(--chocolate-medio);
+  }
+  .flashcard-frente h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+  .flashcard-frente p { font-size: 14px; opacity: 0.9; }
+  .flashcard-dorso p { font-size: 16px; line-height: 1.5; }
+  .controles-flash {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    align-items: center;
+  }
+  .btn-flash {
+    background: var(--violeta);
+    color: white;
+    border: none;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-flash:hover { background: var(--rosa); transform: scale(1.1); }
+  .contador-flash {
+    background: var(--crema);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    color: var(--violeta);
+  }
+
+  /* JUEGO PUNTOS CARDINALES */
+  .rosa-vientos-juego {
+    background: var(--crema);
+    border-radius: 24px;
+    padding: 28px;
+    text-align: center;
+    margin: 20px 0;
+  }
+  .compass {
+    width: 240px; height: 240px;
+    margin: 20px auto;
+    position: relative;
+    background: white;
+    border-radius: 50%;
+    box-shadow: var(--sombra);
+    border: 4px solid var(--violeta-claro);
+  }
+  .compass-punto {
+    position: absolute;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--texto-suave);
+    transition: all 0.3s;
+  }
+  .compass-punto.activo {
+    color: var(--rosa);
+    transform: scale(1.4);
+    text-shadow: 0 2px 8px rgba(255, 107, 157, 0.5);
+  }
+  .compass-N { top: 12px; left: 50%; transform: translateX(-50%); }
+  .compass-S { bottom: 12px; left: 50%; transform: translateX(-50%); }
+  .compass-E { right: 12px; top: 50%; transform: translateY(-50%); }
+  .compass-O { left: 12px; top: 50%; transform: translateY(-50%); }
+  .compass-N.activo { transform: translateX(-50%) scale(1.4); }
+  .compass-S.activo { transform: translateX(-50%) scale(1.4); }
+  .compass-E.activo { transform: translateY(-50%) scale(1.4); }
+  .compass-O.activo { transform: translateY(-50%) scale(1.4); }
+  .compass-flecha {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 80px;
+    height: 4px;
+    background: var(--violeta);
+    transform-origin: left center;
+    transform: translateY(-50%) rotate(0deg);
+    transition: transform 0.5s ease;
+    border-radius: 4px;
+  }
+  .compass-flecha::after {
+    content: '';
+    position: absolute;
+    right: -12px; top: -8px;
+    width: 0; height: 0;
+    border-left: 16px solid var(--violeta);
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+  }
+
+  /* MAPA ARGENTINA INTERACTIVO */
+  .mapa-arg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  @media (max-width: 700px) { .mapa-arg { grid-template-columns: 1fr; } }
+  .region {
+    border-radius: 16px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
+    font-weight: 700;
+  }
+  .region:hover { transform: scale(1.03); }
+  .region.r-noa { background: linear-gradient(135deg, #FF6B35, #F7931E); }
+  .region.r-nea { background: linear-gradient(135deg, #06A77D, #4ECDC4); }
+  .region.r-cuyo { background: linear-gradient(135deg, #C73E1D, #FF6B35); }
+  .region.r-pampeana { background: linear-gradient(135deg, #95C623, #6BCB77); }
+  .region.r-patagonica { background: linear-gradient(135deg, #4D96FF, #9B6BFF); }
+  .region h4 { font-family: 'Fredoka', sans-serif; font-size: 18px; margin-bottom: 6px; }
+  .region p { font-size: 13px; font-weight: 600; opacity: 0.95; }
+
+  /* PUNTAJE */
+  .puntaje-flotante {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: white;
+    border-radius: 50px;
+    padding: 12px 20px;
+    box-shadow: var(--sombra-fuerte);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    z-index: 100;
+    border: 3px solid var(--chocolate-medio);
+  }
+  .puntaje-flotante .estrella { font-size: 20px; }
+  .puntaje-flotante .numero { color: var(--chocolate-medio); font-size: 18px; }
+  .btn-reset {
+    background: var(--rosa-claro);
+    color: var(--rosa);
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+    transition: all 0.2s;
+    font-weight: 700;
+  }
+  .btn-reset:hover {
+    background: var(--rosa);
+    color: white;
+    transform: rotate(180deg);
+  }
+  .btn-cancelar {
+    background: #e8e2f5;
+    color: var(--texto-suave);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 24px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    margin-right: 8px;
+  }
+  .btn-cancelar:hover { background: #d8d0e8; }
+
+  /* CELEBRACIÓN */
+  .celebracion {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+  }
+  .celebracion.activa { display: flex; animation: aparecer 0.3s; }
+  .celebracion-caja {
+    background: white;
+    border-radius: 32px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    animation: rebotar 0.5s;
+  }
+  @keyframes rebotar {
+    0% { transform: scale(0.5); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  .celebracion-caja .emoji { font-size: 70px; margin-bottom: 16px; }
+  .celebracion-caja h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    color: var(--violeta);
+    margin-bottom: 12px;
+  }
+  .celebracion-caja p { color: var(--texto-suave); margin-bottom: 20px; }
+  .btn-cerrar {
+    background: var(--violeta);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 24px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .btn-cerrar:hover { background: var(--rosa); }
+
+  /* PROGRESO */
+  .barra-progreso {
+    background: var(--crema);
+    border-radius: 20px;
+    height: 14px;
+    overflow: hidden;
+    margin: 16px 0 24px;
+  }
+  .barra-progreso-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--turquesa), var(--violeta));
+    border-radius: 20px;
+    transition: width 0.5s ease;
+  }
+
+  /* LISTAS */
+  ul.lista-divertida {
+    list-style: none;
+    padding: 0;
+  }
+  ul.lista-divertida li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  ul.lista-divertida li::before {
+    content: '✨';
+    position: absolute;
+    left: 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .header { flex-direction: column; text-align: center; padding: 20px; }
+    .saludo h1 { font-size: 24px; }
+    .vista-tema { padding: 24px 18px; }
+    .vista-tema h2 { font-size: 24px; }
+    .puntaje-flotante { bottom: 12px; right: 12px; padding: 10px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="nutti-avatar">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cola esponjosa atrás -->
+        <ellipse cx="22" cy="55" rx="14" ry="22" fill="#8B4513" transform="rotate(-20 22 55)"/>
+        <ellipse cx="22" cy="55" rx="10" ry="18" fill="#A0522D" transform="rotate(-20 22 55)"/>
+        <path d="M 18 40 Q 12 50 16 65 Q 20 60 22 55" stroke="#5C2E0E" stroke-width="1.5" fill="none" opacity="0.4"/>
+
+        <!-- Orejitas -->
+        <ellipse cx="38" cy="28" rx="6" ry="9" fill="#A0522D" transform="rotate(-15 38 28)"/>
+        <ellipse cx="62" cy="28" rx="6" ry="9" fill="#A0522D" transform="rotate(15 62 28)"/>
+        <ellipse cx="38" cy="30" rx="3" ry="5" fill="#FFB89A" transform="rotate(-15 38 30)"/>
+        <ellipse cx="62" cy="30" rx="3" ry="5" fill="#FFB89A" transform="rotate(15 62 30)"/>
+
+        <!-- Cabeza redonda -->
+        <circle cx="50" cy="42" r="22" fill="#C68B5E"/>
+        <circle cx="50" cy="42" r="22" fill="url(#gradAvellana)"/>
+
+        <!-- Manchita más clara en la frente -->
+        <ellipse cx="50" cy="35" rx="10" ry="6" fill="#E8C9A8" opacity="0.6"/>
+
+        <!-- Ojitos brillantes -->
+        <circle cx="42" cy="40" r="4.5" fill="#2D2654"/>
+        <circle cx="58" cy="40" r="4.5" fill="#2D2654"/>
+        <circle cx="43.5" cy="38.5" r="1.8" fill="white"/>
+        <circle cx="59.5" cy="38.5" r="1.8" fill="white"/>
+        <circle cx="41" cy="42" r="0.8" fill="white" opacity="0.7"/>
+        <circle cx="57" cy="42" r="0.8" fill="white" opacity="0.7"/>
+
+        <!-- Cachetitos rosados -->
+        <circle cx="35" cy="48" r="4" fill="#FF9F8F" opacity="0.5"/>
+        <circle cx="65" cy="48" r="4" fill="#FF9F8F" opacity="0.5"/>
+
+        <!-- Naricita -->
+        <ellipse cx="50" cy="48" rx="2.5" ry="2" fill="#5C2E0E"/>
+        <ellipse cx="49.5" cy="47.3" rx="0.8" ry="0.6" fill="#A0522D"/>
+
+        <!-- Boquita feliz con dientecitos -->
+        <path d="M 46 52 Q 50 56 54 52" stroke="#5C2E0E" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <rect x="48.5" y="52.5" width="1.5" height="2.5" fill="white" stroke="#5C2E0E" stroke-width="0.3"/>
+        <rect x="50" y="52.5" width="1.5" height="2.5" fill="white" stroke="#5C2E0E" stroke-width="0.3"/>
+
+        <!-- Manchita de Nutella en la boca 🍫 -->
+        <ellipse cx="55" cy="54" rx="2.5" ry="1.5" fill="#3D1F0A" opacity="0.8"/>
+
+        <!-- Frasquito de Nutella -->
+        <g transform="translate(65, 60)">
+          <!-- Cuerpo del frasco -->
+          <rect x="0" y="4" width="18" height="22" rx="2" fill="white" stroke="#2D2654" stroke-width="1"/>
+          <!-- Contenido de Nutella -->
+          <rect x="1.5" y="9" width="15" height="15.5" fill="#5C2E0E"/>
+          <rect x="1.5" y="9" width="15" height="4" fill="#3D1F0A"/>
+          <!-- Tapa roja -->
+          <rect x="-1" y="0" width="20" height="5" rx="1" fill="#D32F2F"/>
+          <rect x="-1" y="0" width="20" height="2" fill="#B71C1C"/>
+          <!-- Etiqueta -->
+          <rect x="2" y="14" width="14" height="7" fill="white" opacity="0.95"/>
+          <text x="9" y="19.5" font-family="Arial Black" font-size="3.5" fill="#5C2E0E" text-anchor="middle" font-weight="bold">NUTTI</text>
+        </g>
+
+        <!-- Patita sosteniendo el frasco -->
+        <ellipse cx="62" cy="65" rx="5" ry="4" fill="#A0522D" transform="rotate(20 62 65)"/>
+
+        <defs>
+          <radialGradient id="gradAvellana" cx="50%" cy="40%">
+            <stop offset="0%" stop-color="#D4A574" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#8B4513" stop-opacity="0.1"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="saludo">
+      <h1>¡Hola, <span>Pichis!</span> 🌰</h1>
+      <p>Soy <strong>Nutti</strong> 🐿️, tu ardillita golosa de Nutella. ¡Vamos a estudiar juntas para tu prueba de Ciencias Sociales!</p>
+    </div>
+  </div>
+
+  <!-- BURBUJA DE BIENVENIDA -->
+  <div class="burbuja-nutti" id="burbuja-principal">
+    <span class="etiqueta">Nutti dice:</span>
+    <p>¡Hola Pichis! 🌰 Elegí un tema para empezar. En cada uno vas a encontrar <strong>explicaciones con analogías</strong>, <strong>tarjetas para memorizar</strong> y <strong>preguntas divertidas</strong>. Por cada respuesta correcta sumás puntos... ¡como avellanas en mi alacena! 💪</p>
+  </div>
+
+  <!-- VISTA: MENÚ DE TEMAS -->
+  <div id="vista-menu">
+    <h2 class="seccion-titulo">📚 Tus temas para estudiar</h2>
+    <div class="barra-progreso">
+      <div class="barra-progreso-fill" id="progreso-general" style="width: 0%"></div>
+    </div>
+
+    <div class="grid-temas">
+      <div class="tarjeta-tema" data-tema="cardinales">
+        <div class="icono" style="background: var(--rosa-claro);">🧭</div>
+        <h3>Puntos cardinales</h3>
+        <p>Norte, Sur, Este y Oeste — la rosa de los vientos y la brújula</p>
+        <div class="estado">✓</div>
+      </div>
+
+      <div class="tarjeta-tema" data-tema="ubicacion">
+        <div class="icono" style="background: var(--turquesa-claro);">📍</div>
+        <h3>Ubicación espacial</h3>
+        <p>Adelante, atrás, derecha, izquierda y cómo nos orientamos</p>
+        <div class="estado">✓</div>
+      </div>
+
+      <div class="tarjeta-tema" data-tema="planisferio">
+        <div class="icono" style="background: var(--violeta-claro);">🌎</div>
+        <h3>El planisferio</h3>
+        <p>Continentes, océanos y dónde está Argentina</p>
+        <div class="estado">✓</div>
+      </div>
+
+      <div class="tarjeta-tema" data-tema="lineas">
+        <div class="icono" style="background: #FFE5B4;">〰️</div>
+        <h3>Líneas imaginarias</h3>
+        <p>Meridianos y paralelos del mundo</p>
+        <div class="estado">✓</div>
+      </div>
+
+      <div class="tarjeta-tema" data-tema="elementos">
+        <div class="icono" style="background: #D4F5D4;">🗺️</div>
+        <h3>Elementos del mapa</h3>
+        <p>Título, leyenda, escalas y rosa de los vientos</p>
+        <div class="estado">✓</div>
+      </div>
+
+      <div class="tarjeta-tema" data-tema="argentina">
+        <div class="icono" style="background: #BBDEFB;">🇦🇷</div>
+        <h3>Argentina y sus regiones</h3>
+        <p>Provincias, regiones y producciones económicas</p>
+        <div class="estado">✓</div>
+      </div>
+
+      <div class="tarjeta-tema" data-tema="repaso">
+        <div class="icono" style="background: linear-gradient(135deg, var(--chocolate-medio), var(--chocolate)); color: white;">🏆</div>
+        <h3>Repaso final</h3>
+        <p>¡Ponete a prueba con todos los temas mezclados!</p>
+        <div class="estado">★</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISTA: TEMA SELECCIONADO -->
+  <div class="vista-tema" id="vista-tema">
+    <button class="volver" onclick="volverAlMenu()">← Volver al menú</button>
+    <div id="contenido-tema"></div>
+  </div>
+</div>
+
+<!-- PUNTAJE FLOTANTE -->
+<div class="puntaje-flotante">
+  <span class="estrella">🌰</span>
+  <span class="numero" id="puntaje">0</span>
+  <span style="color: var(--texto-suave); font-size: 14px;">avellanas</span>
+  <button class="btn-reset" onclick="confirmarReset()" title="Empezar de nuevo">🔄</button>
+</div>
+
+<!-- CELEBRACIÓN MODAL -->
+<div class="celebracion" id="celebracion">
+  <div class="celebracion-caja">
+    <div class="emoji" id="cel-emoji">🎉</div>
+    <h3 id="cel-titulo">¡Excelente, Isa!</h3>
+    <p id="cel-mensaje">Estás aprendiendo muy bien</p>
+    <button class="btn-cerrar" onclick="cerrarCelebracion()">¡Seguir!</button>
+  </div>
+</div>
+
+<script>
+// ============= ESTADO GLOBAL =============
+let puntaje = 0;
+let temasCompletados = new Set();
+const totalTemas = 6; // sin contar repaso
+
+// ============= CONTENIDO DE TEMAS =============
+const temas = {
+  cardinales: {
+    titulo: "🧭 Puntos cardinales",
+    subtitulo: "Aprendé a orientarte como una exploradora",
+    contenido: `
+      <div class="pestañas">
+        <button class="pestaña activa" onclick="cambiarPestaña(this, 'p-card-1')">📖 Entender</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-card-2')">🎴 Memorizar</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-card-3')">🎮 Practicar</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-card-4')">✏️ Quiz</button>
+      </div>
+
+      <div id="p-card-1" class="panel activo">
+        <div class="analogia">
+          <span class="etiqueta-analogia">💡 Imaginate esto...</span>
+          <p>Los puntos cardinales son como las <strong>4 esquinas mágicas del mundo</strong>. Imaginate que estás parada en el medio de una cancha de fútbol: hay un arco a un lado, otro arco al frente, y dos costados. ¡Los puntos cardinales son lo mismo pero para todo el planeta!</p>
+        </div>
+
+        <div class="concepto">
+          <h4>¿Qué son los puntos cardinales?</h4>
+          <p>Son las <strong>4 direcciones fijas</strong> que usamos para ubicarnos: <strong>Norte (N), Sur (S), Este (E) y Oeste (O)</strong>. ¡Y lo más importante: nunca cambian!</p>
+        </div>
+
+        <div class="concepto rosa">
+          <h4>☀️ Truco del sol</h4>
+          <p>El <strong>sol sale por el ESTE</strong> y se <strong>esconde por el OESTE</strong>. Si parás mirando hacia donde sale el sol, atrás tuyo está el Oeste, a tu izquierda el Norte y a tu derecha el Sur.</p>
+        </div>
+
+        <div class="concepto verde">
+          <h4>🌹 La Rosa de los Vientos</h4>
+          <p>Es ese dibujo con forma de estrella que aparece en los mapas. Sirve para <strong>identificar los puntos cardinales</strong> en cualquier mapa. ¡Es como la brújula dibujada!</p>
+        </div>
+
+        <div class="concepto azul">
+          <h4>🧭 La brújula</h4>
+          <p>Es un instrumento que nos ayuda a saber <strong>dónde estamos</strong>. Su aguja siempre apunta al Norte, así no nos perdemos.</p>
+        </div>
+      </div>
+
+      <div id="p-card-2" class="panel">
+        <p style="text-align: center; margin-bottom: 10px; color: var(--texto-suave);">Tocá la tarjeta para darla vuelta 🔄</p>
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('volteada')">
+            <div class="flashcard-cara flashcard-frente">
+              <h3 id="fc-cardinales-pregunta">¿Cuáles son los puntos cardinales?</h3>
+              <p>Tocá para ver la respuesta</p>
+            </div>
+            <div class="flashcard-cara flashcard-dorso">
+              <p id="fc-cardinales-respuesta">Son el <strong>Norte, Sur, Este y Oeste</strong>. Son 4 direcciones fijas que no se cambian.</p>
+            </div>
+          </div>
+        </div>
+        <div class="controles-flash">
+          <button class="btn-flash" onclick="flashAnterior('cardinales')">←</button>
+          <div class="contador-flash"><span id="fc-cardinales-num">1</span> / 5</div>
+          <button class="btn-flash" onclick="flashSiguiente('cardinales')">→</button>
+        </div>
+      </div>
+
+      <div id="p-card-3" class="panel">
+        <div class="rosa-vientos-juego">
+          <h3 style="font-family: 'Fredoka'; font-size: 22px; color: var(--violeta); margin-bottom: 8px;">🎯 Juego de la brújula</h3>
+          <p style="color: var(--texto-suave); margin-bottom: 12px;">Tocá el punto cardinal que te pido:</p>
+          <p id="instruccion-compass" style="font-size: 20px; font-weight: 700; color: var(--rosa); margin-bottom: 16px;">Tocá el <strong>NORTE</strong></p>
+          <div class="compass">
+            <div class="compass-flecha" id="compass-flecha"></div>
+            <div class="compass-punto compass-N" onclick="tocarPunto('N')">N</div>
+            <div class="compass-punto compass-S" onclick="tocarPunto('S')">S</div>
+            <div class="compass-punto compass-E" onclick="tocarPunto('E')">E</div>
+            <div class="compass-punto compass-O" onclick="tocarPunto('O')">O</div>
+          </div>
+          <p id="resultado-compass" style="margin-top: 16px; font-weight: 700; min-height: 24px;"></p>
+        </div>
+      </div>
+
+      <div id="p-card-4" class="panel">
+        <div class="quiz-pregunta">
+          <h4><span class="num">1</span>¿Por dónde sale el sol?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-c1')">Por el Norte</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-c1')">Por el Este</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-c1')">Por el Sur</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-c1')">Por el Oeste</button>
+          </div>
+          <div class="feedback" id="feedback-c1"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">2</span>¿Para qué sirve la rosa de los vientos?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-c2')">Para regar las plantas</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-c2')">Para medir el tiempo</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-c2')">Para identificar los puntos cardinales en un mapa</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-c2')">Para dibujar flores</button>
+          </div>
+          <div class="feedback" id="feedback-c2"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">3</span>¿Qué instrumento nos ayuda a saber dónde estamos?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-c3')">El termómetro</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-c3')">La brújula</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-c3')">El reloj</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-c3')">La regla</button>
+          </div>
+          <div class="feedback" id="feedback-c3"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">4</span>¿Por dónde se esconde el sol?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-c4')">Por el Este</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-c4')">Por el Norte</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-c4')">Por el Oeste</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-c4')">Por el Sur</button>
+          </div>
+          <div class="feedback" id="feedback-c4"></div>
+        </div>
+
+        <button class="volver" style="background: var(--verde); color: white; margin-top: 10px;" onclick="completarTema('cardinales')">✓ Marcar tema como estudiado</button>
+      </div>
+    `
+  },
+
+  ubicacion: {
+    titulo: "📍 Ubicación espacial",
+    subtitulo: "Adelante, atrás, derecha e izquierda",
+    contenido: `
+      <div class="pestañas">
+        <button class="pestaña activa" onclick="cambiarPestaña(this, 'p-ub-1')">📖 Entender</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-ub-2')">🎴 Memorizar</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-ub-3')">✏️ Quiz</button>
+      </div>
+
+      <div id="p-ub-1" class="panel activo">
+        <div class="analogia">
+          <span class="etiqueta-analogia">💡 Pensá así...</span>
+          <p>Imaginate que vos sos como el <strong>centro de una brújula viviente</strong>. Donde vos mirás es <strong>adelante</strong>, lo que está detrás de tu espalda es <strong>atrás</strong>, y tus manos marcan <strong>derecha e izquierda</strong>. ¡El mundo se ordena alrededor tuyo!</p>
+        </div>
+
+        <div class="concepto">
+          <h4>¿Cómo nos orientamos en el espacio?</h4>
+          <p>Usamos palabras como <strong>adelante, atrás, derecha e izquierda</strong> para indicar dónde están las cosas en relación a nosotros.</p>
+        </div>
+
+        <div class="concepto rosa">
+          <h4>🔄 ¡Cuidado, esto cambia!</h4>
+          <p>A diferencia de los puntos cardinales (que NUNCA cambian), <strong>la derecha y la izquierda dependen de hacia dónde estés mirando</strong>. Si te das vuelta, ¡tu derecha cambia!</p>
+        </div>
+
+        <div class="concepto verde">
+          <h4>📐 Los planos y mapas</h4>
+          <p>Un <strong>plano</strong> es un dibujo que muestra un lugar visto desde arriba. Nos sirve para ubicar objetos usando coordenadas (como en el juego de la batalla naval).</p>
+        </div>
+
+        <div class="concepto azul">
+          <h4>👣 Itinerarios</h4>
+          <p>Cuando damos instrucciones como "2 pasos al norte, 3 pasos al este", estamos creando un <strong>itinerario</strong>. ¡Es como darle un mapa del tesoro a alguien!</p>
+        </div>
+      </div>
+
+      <div id="p-ub-2" class="panel">
+        <p style="text-align: center; margin-bottom: 10px; color: var(--texto-suave);">Tocá la tarjeta para darla vuelta 🔄</p>
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('volteada')">
+            <div class="flashcard-cara flashcard-frente">
+              <h3 id="fc-ubicacion-pregunta">¿Qué palabras usamos para ubicarnos?</h3>
+              <p>Tocá para ver la respuesta</p>
+            </div>
+            <div class="flashcard-cara flashcard-dorso">
+              <p id="fc-ubicacion-respuesta">Usamos <strong>adelante, atrás, derecha e izquierda</strong>. Estas dependen de hacia dónde miramos.</p>
+            </div>
+          </div>
+        </div>
+        <div class="controles-flash">
+          <button class="btn-flash" onclick="flashAnterior('ubicacion')">←</button>
+          <div class="contador-flash"><span id="fc-ubicacion-num">1</span> / 4</div>
+          <button class="btn-flash" onclick="flashSiguiente('ubicacion')">→</button>
+        </div>
+      </div>
+
+      <div id="p-ub-3" class="panel">
+        <div class="quiz-pregunta">
+          <h4><span class="num">1</span>Si das un paso al NORTE y después un paso al ESTE, ¿hacia dónde fuiste primero?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, true, 'feedback-u1')">Al Norte</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-u1')">Al Este</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-u1')">Al Sur</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-u1')">Al Oeste</button>
+          </div>
+          <div class="feedback" id="feedback-u1"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">2</span>Si te das vuelta, ¿qué pasa con tu derecha y tu izquierda?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-u2')">No cambian nunca</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-u2')">Cambian, porque dependen de hacia dónde mirás</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-u2')">Desaparecen</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-u2')">Se convierten en Norte y Sur</button>
+          </div>
+          <div class="feedback" id="feedback-u2"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">3</span>¿Qué es un plano?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-u3')">Una persona aburrida</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-u3')">Un dibujo de un lugar visto desde arriba</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-u3')">Un tipo de mapa del cielo</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-u3')">Un instrumento musical</button>
+          </div>
+          <div class="feedback" id="feedback-u3"></div>
+        </div>
+
+        <button class="volver" style="background: var(--verde); color: white; margin-top: 10px;" onclick="completarTema('ubicacion')">✓ Marcar tema como estudiado</button>
+      </div>
+    `
+  },
+
+  planisferio: {
+    titulo: "🌎 El planisferio",
+    subtitulo: "Continentes, océanos y nuestro lugar en el mundo",
+    contenido: `
+      <div class="pestañas">
+        <button class="pestaña activa" onclick="cambiarPestaña(this, 'p-pl-1')">📖 Entender</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-pl-2')">🎴 Memorizar</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-pl-3')">✏️ Quiz</button>
+      </div>
+
+      <div id="p-pl-1" class="panel activo">
+        <div class="analogia">
+          <span class="etiqueta-analogia">💡 Pensá así...</span>
+          <p>Un planisferio es como <strong>desarmar una pelota de fútbol y aplastarla para verla en una hoja</strong>. La Tierra es redonda, pero el planisferio nos la muestra toda planita, como si abriéramos un libro gigante con todo el mundo dibujado.</p>
+        </div>
+
+        <div class="concepto">
+          <h4>🌍 Los 6 continentes</h4>
+          <p>Los continentes son las <strong>grandes masas de tierra</strong>. Son: <strong>América, Europa, Asia, África, Oceanía y Antártida</strong>.</p>
+        </div>
+
+        <div class="concepto rosa">
+          <h4>🌊 Los 5 océanos</h4>
+          <p>Los océanos son las <strong>grandes masas de agua</strong>. Son: <strong>Atlántico, Pacífico, Índico, Glacial Ártico y Glacial Antártico</strong>.</p>
+        </div>
+
+        <div class="concepto verde">
+          <h4>🇦🇷 ¿Dónde está Argentina?</h4>
+          <p>Argentina está en el <strong>continente americano</strong>, más específicamente en <strong>América del Sur</strong>. En el planeta nos ubicamos en la zona <strong>sur</strong> y en el <strong>occidente</strong>.</p>
+        </div>
+
+        <div class="concepto azul">
+          <h4>📍 Tu ubicación</h4>
+          <p>Vos vivís en: <strong>Continente:</strong> América → <strong>País:</strong> Argentina → <strong>Provincia:</strong> Buenos Aires → <strong>Barrio:</strong> Balvanera. ¡Es como una matrioshka rusa!</p>
+        </div>
+      </div>
+
+      <div id="p-pl-2" class="panel">
+        <p style="text-align: center; margin-bottom: 10px; color: var(--texto-suave);">Tocá la tarjeta para darla vuelta 🔄</p>
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('volteada')">
+            <div class="flashcard-cara flashcard-frente">
+              <h3 id="fc-planisferio-pregunta">¿Cuáles son los 6 continentes?</h3>
+              <p>Tocá para ver la respuesta</p>
+            </div>
+            <div class="flashcard-cara flashcard-dorso">
+              <p id="fc-planisferio-respuesta"><strong>América, Europa, Asia, África, Oceanía y Antártida</strong></p>
+            </div>
+          </div>
+        </div>
+        <div class="controles-flash">
+          <button class="btn-flash" onclick="flashAnterior('planisferio')">←</button>
+          <div class="contador-flash"><span id="fc-planisferio-num">1</span> / 5</div>
+          <button class="btn-flash" onclick="flashSiguiente('planisferio')">→</button>
+        </div>
+      </div>
+
+      <div id="p-pl-3" class="panel">
+        <div class="quiz-pregunta">
+          <h4><span class="num">1</span>¿En qué continente está Argentina?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-p1')">Europa</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-p1')">América</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-p1')">Asia</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-p1')">Oceanía</button>
+          </div>
+          <div class="feedback" id="feedback-p1"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">2</span>¿Cuántos continentes hay?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-p2')">4</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-p2')">5</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-p2')">6</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-p2')">7</button>
+          </div>
+          <div class="feedback" id="feedback-p2"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">3</span>¿En qué zona del planeta está Argentina?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-p3')">Norte y oriente</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-p3')">Sur y occidente</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-p3')">Norte y occidente</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-p3')">Sur y oriente</button>
+          </div>
+          <div class="feedback" id="feedback-p3"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">4</span>¿Cuál NO es un continente?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-p4')">Antártida</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-p4')">Oceanía</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-p4')">Atlántico</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-p4')">África</button>
+          </div>
+          <div class="feedback" id="feedback-p4"></div>
+        </div>
+
+        <button class="volver" style="background: var(--verde); color: white; margin-top: 10px;" onclick="completarTema('planisferio')">✓ Marcar tema como estudiado</button>
+      </div>
+    `
+  },
+
+  lineas: {
+    titulo: "〰️ Líneas imaginarias",
+    subtitulo: "Meridianos y paralelos",
+    contenido: `
+      <div class="pestañas">
+        <button class="pestaña activa" onclick="cambiarPestaña(this, 'p-li-1')">📖 Entender</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-li-2')">🎴 Memorizar</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-li-3')">✏️ Quiz</button>
+      </div>
+
+      <div id="p-li-1" class="panel activo">
+        <div class="analogia">
+          <span class="etiqueta-analogia">💡 Imaginate...</span>
+          <p>Imaginate que la Tierra es una <strong>pelota envuelta con una red invisible</strong>. Esa red está hecha de líneas: unas van como cinturones de arriba a abajo (paralelos 🟰) y otras van como gajos de naranja, de polo a polo (meridianos ⬍). ¡No existen de verdad, pero nos ayudan a saber dónde está cada lugar!</p>
+        </div>
+
+        <div class="concepto">
+          <h4>¿Para qué sirven?</h4>
+          <p>Las líneas imaginarias sirven para <strong>encontrar las coordenadas de una ubicación</strong>. Es como las filas y columnas de una grilla, ¡pero en todo el planeta!</p>
+        </div>
+
+        <div class="concepto rosa">
+          <h4>🟰 Paralelos (líneas HORIZONTALES)</h4>
+          <p>Son <strong>anillos horizontales</strong> que dividen imaginariamente el mundo. El más importante es la <strong>línea del Ecuador</strong>, que divide el planeta en dos mitades: el Hemisferio Norte y el Hemisferio Sur.</p>
+        </div>
+
+        <div class="concepto verde">
+          <h4>⬍ Meridianos (líneas VERTICALES)</h4>
+          <p>Son las <strong>líneas verticales</strong> que dividen imaginariamente el mundo. El más importante es el <strong>Meridiano de Greenwich</strong>, que divide el planeta en Hemisferio Oeste (u Occidental) y Hemisferio Este (u Oriental).</p>
+        </div>
+
+        <div class="concepto azul">
+          <h4>🧠 Truco para no confundirlos</h4>
+          <p><strong>Paralelos = Pisos</strong> (horizontales, como los pisos de un edificio). <strong>Meridianos = aMurallas</strong> (verticales, como rejas paradas). ¡O pensalo así: los Paralelos son Pancho acostado, los Meridianos son Mateo Parado!</p>
+        </div>
+      </div>
+
+      <div id="p-li-2" class="panel">
+        <p style="text-align: center; margin-bottom: 10px; color: var(--texto-suave);">Tocá la tarjeta para darla vuelta 🔄</p>
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('volteada')">
+            <div class="flashcard-cara flashcard-frente">
+              <h3 id="fc-lineas-pregunta">¿Qué son los paralelos?</h3>
+              <p>Tocá para ver la respuesta</p>
+            </div>
+            <div class="flashcard-cara flashcard-dorso">
+              <p id="fc-lineas-respuesta">Son las <strong>líneas HORIZONTALES</strong> imaginarias que dividen el mundo. El más importante es la <strong>línea del Ecuador</strong>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="controles-flash">
+          <button class="btn-flash" onclick="flashAnterior('lineas')">←</button>
+          <div class="contador-flash"><span id="fc-lineas-num">1</span> / 5</div>
+          <button class="btn-flash" onclick="flashSiguiente('lineas')">→</button>
+        </div>
+      </div>
+
+      <div id="p-li-3" class="panel">
+        <div class="quiz-pregunta">
+          <h4><span class="num">1</span>¿Cómo son los paralelos?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, true, 'feedback-l1')">Líneas horizontales</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-l1')">Líneas verticales</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-l1')">Líneas diagonales</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-l1')">Líneas onduladas</button>
+          </div>
+          <div class="feedback" id="feedback-l1"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">2</span>¿Cuál es el paralelo más importante?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-l2')">El Meridiano de Greenwich</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-l2')">La línea del Ecuador</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-l2')">El Trópico de Cáncer</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-l2')">El Círculo Polar</button>
+          </div>
+          <div class="feedback" id="feedback-l2"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">3</span>¿Cuál es el meridiano más importante?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-l3')">La línea del Ecuador</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-l3')">El Meridiano de Greenwich</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-l3')">El Meridiano de París</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-l3')">La línea del Trópico</button>
+          </div>
+          <div class="feedback" id="feedback-l3"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">4</span>¿Para qué sirven las líneas imaginarias?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-l4')">Para dibujar mejor</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-l4')">Para encontrar las coordenadas de una ubicación</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-l4')">Para medir la temperatura</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-l4')">Para saber qué hora es</button>
+          </div>
+          <div class="feedback" id="feedback-l4"></div>
+        </div>
+
+        <button class="volver" style="background: var(--verde); color: white; margin-top: 10px;" onclick="completarTema('lineas')">✓ Marcar tema como estudiado</button>
+      </div>
+    `
+  },
+
+  elementos: {
+    titulo: "🗺️ Elementos del mapa",
+    subtitulo: "Todo lo que tiene un mapa para que lo entiendas",
+    contenido: `
+      <div class="pestañas">
+        <button class="pestaña activa" onclick="cambiarPestaña(this, 'p-el-1')">📖 Entender</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-el-2')">🎴 Memorizar</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-el-3')">✏️ Quiz</button>
+      </div>
+
+      <div id="p-el-1" class="panel activo">
+        <div class="analogia">
+          <span class="etiqueta-analogia">💡 Pensá un mapa como...</span>
+          <p>Un mapa es como una <strong>receta de cocina</strong>: necesita un <strong>título</strong> (qué plato es), una <strong>lista de ingredientes</strong> (la leyenda con los símbolos), e <strong>indicaciones</strong> (escalas y rosa de los vientos). Sin todo eso, ¡no entenderías nada!</p>
+        </div>
+
+        <div class="concepto">
+          <h4>1. 📛 Título</h4>
+          <p>Indica el <strong>nombre del territorio</strong> que representa el mapa y el <strong>tipo</strong> de mapa. Por ejemplo: "Mapa físico-político de la provincia de Buenos Aires".</p>
+        </div>
+
+        <div class="concepto rosa">
+          <h4>2. 🔍 Mapa ampliado</h4>
+          <p>Es un <strong>mapa más pequeño</strong> que muestra qué parte del planeta estamos viendo. Como un mini-mapa.</p>
+        </div>
+
+        <div class="concepto verde">
+          <h4>3. 🌹 Rosa de los vientos</h4>
+          <p>Sirve para identificar los <strong>puntos cardinales</strong> (Norte, Sur, Este, Oeste).</p>
+        </div>
+
+        <div class="concepto azul">
+          <h4>4. 📋 Leyenda</h4>
+          <p>Es como el <strong>diccionario del mapa</strong>: muestra qué significa cada símbolo. Por ejemplo: un triángulo puede ser una montaña, un círculo puede ser una ciudad.</p>
+        </div>
+
+        <div class="concepto">
+          <h4>5. 🎨 Escala cromática</h4>
+          <p>Es una <strong>barra con colores</strong> de distinta intensidad. Sirve para indicar cosas como <strong>alturas</strong> (montañas) y <strong>profundidades</strong> (océanos).</p>
+        </div>
+
+        <div class="concepto rosa">
+          <h4>6. 📏 Escala gráfica</h4>
+          <p>Es una <strong>barra dividida en segmentos</strong> que indican cuántos metros o kilómetros mide ese pedacito en la realidad.</p>
+        </div>
+
+        <div class="concepto verde">
+          <h4>7. 🔢 Escala numérica</h4>
+          <p>Muestra <strong>cuántas veces se redujo la Tierra</strong> para que entrara en el papel. Se ve así: <strong>1:200.000</strong> (se lee "1 en 200.000"). Significa que la Tierra fue reducida 200.000 veces.</p>
+        </div>
+      </div>
+
+      <div id="p-el-2" class="panel">
+        <p style="text-align: center; margin-bottom: 10px; color: var(--texto-suave);">Tocá la tarjeta para darla vuelta 🔄</p>
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('volteada')">
+            <div class="flashcard-cara flashcard-frente">
+              <h3 id="fc-elementos-pregunta">¿Qué es la leyenda de un mapa?</h3>
+              <p>Tocá para ver la respuesta</p>
+            </div>
+            <div class="flashcard-cara flashcard-dorso">
+              <p id="fc-elementos-respuesta">Muestra el <strong>significado de los símbolos</strong> del mapa. Es como el diccionario del mapa.</p>
+            </div>
+          </div>
+        </div>
+        <div class="controles-flash">
+          <button class="btn-flash" onclick="flashAnterior('elementos')">←</button>
+          <div class="contador-flash"><span id="fc-elementos-num">1</span> / 7</div>
+          <button class="btn-flash" onclick="flashSiguiente('elementos')">→</button>
+        </div>
+      </div>
+
+      <div id="p-el-3" class="panel">
+        <div class="quiz-pregunta">
+          <h4><span class="num">1</span>¿Qué nos indica el TÍTULO de un mapa?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-e1')">Quién lo dibujó</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-e1')">El nombre del territorio y el tipo de mapa</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-e1')">Las ciudades importantes</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-e1')">El clima del lugar</button>
+          </div>
+          <div class="feedback" id="feedback-e1"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">2</span>Si en el mapa hay un triángulo y querés saber qué significa, ¿dónde mirás?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-e2')">En el título</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-e2')">En la rosa de los vientos</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-e2')">En la leyenda</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-e2')">En el mapa ampliado</button>
+          </div>
+          <div class="feedback" id="feedback-e2"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">3</span>¿Qué muestra la escala cromática?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-e3')">Cómo se redujo el mapa</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-e3')">Alturas y profundidades, con colores de distinta intensidad</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-e3')">Los nombres de las ciudades</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-e3')">Los animales del lugar</button>
+          </div>
+          <div class="feedback" id="feedback-e3"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">4</span>Si en un mapa dice "1:200.000", ¿qué significa?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-e4')">Que hay 200.000 ciudades</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-e4')">Que costó 200.000 pesos</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-e4')">Que la Tierra fue reducida 200.000 veces</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-e4')">Que tiene 200.000 km de largo</button>
+          </div>
+          <div class="feedback" id="feedback-e4"></div>
+        </div>
+
+        <button class="volver" style="background: var(--verde); color: white; margin-top: 10px;" onclick="completarTema('elementos')">✓ Marcar tema como estudiado</button>
+      </div>
+    `
+  },
+
+  argentina: {
+    titulo: "🇦🇷 Argentina y sus regiones",
+    subtitulo: "Conocé tu país por dentro",
+    contenido: `
+      <div class="pestañas">
+        <button class="pestaña activa" onclick="cambiarPestaña(this, 'p-ar-1')">📖 Entender</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-ar-2')">🎴 Memorizar</button>
+        <button class="pestaña" onclick="cambiarPestaña(this, 'p-ar-3')">✏️ Quiz</button>
+      </div>
+
+      <div id="p-ar-1" class="panel activo">
+        <div class="analogia">
+          <span class="etiqueta-analogia">💡 Pensalo así...</span>
+          <p>Argentina es como una <strong>torta gigante dividida en porciones</strong>. Cada porción es una <strong>región</strong>, y cada región tiene un sabor distinto: en una se cultiva mucho, en otra hay montañas, en otra hace mucho frío... Cada región tiene su <strong>especialidad económica</strong> (lo que mejor produce).</p>
+        </div>
+
+        <div class="concepto">
+          <h4>¿Qué es una región?</h4>
+          <p>Es un <strong>grupo de provincias</strong> que comparten características parecidas: clima, paisaje, costumbres y producciones económicas.</p>
+        </div>
+
+        <h3 style="font-family: 'Fredoka'; color: var(--violeta); margin: 24px 0 12px;">🗺️ Las 5 regiones de Argentina:</h3>
+
+        <div class="mapa-arg">
+          <div class="region r-noa">
+            <h4>🏜️ NOA - Noroeste</h4>
+            <p><strong>Provincias:</strong> Jujuy, Salta, Tucumán, Catamarca, La Rioja, Santiago del Estero</p>
+            <p><strong>Produce:</strong> Caña de azúcar, tabaco, vid, cítricos, minería</p>
+          </div>
+          <div class="region r-nea">
+            <h4>🌿 NEA - Noreste</h4>
+            <p><strong>Provincias:</strong> Misiones, Corrientes, Chaco, Formosa</p>
+            <p><strong>Produce:</strong> Yerba mate, té, algodón, madera, arroz</p>
+          </div>
+          <div class="region r-cuyo">
+            <h4>🍇 Cuyo</h4>
+            <p><strong>Provincias:</strong> Mendoza, San Juan, San Luis</p>
+            <p><strong>Produce:</strong> Vid (vino), olivos, frutas, petróleo</p>
+          </div>
+          <div class="region r-pampeana">
+            <h4>🌾 Región Pampeana</h4>
+            <p><strong>Provincias:</strong> Buenos Aires, Córdoba, Santa Fe, La Pampa, Entre Ríos</p>
+            <p><strong>Produce:</strong> Soja, maíz, trigo, ganado vacuno (carne y leche)</p>
+          </div>
+          <div class="region r-patagonica">
+            <h4>🐧 Patagonia</h4>
+            <p><strong>Provincias:</strong> Neuquén, Río Negro, Chubut, Santa Cruz, Tierra del Fuego</p>
+            <p><strong>Produce:</strong> Petróleo, gas, ovejas (lana), frutas, turismo</p>
+          </div>
+        </div>
+
+        <div class="concepto azul" style="margin-top: 24px;">
+          <h4>🏡 ¿Dónde vivís vos?</h4>
+          <p>Vos vivís en la <strong>provincia de Buenos Aires</strong>, que es parte de la <strong>Región Pampeana</strong>. Es la región donde más se produce comida en Argentina.</p>
+        </div>
+      </div>
+
+      <div id="p-ar-2" class="panel">
+        <p style="text-align: center; margin-bottom: 10px; color: var(--texto-suave);">Tocá la tarjeta para darla vuelta 🔄</p>
+        <div class="flashcard-container">
+          <div class="flashcard" onclick="this.classList.toggle('volteada')">
+            <div class="flashcard-cara flashcard-frente">
+              <h3 id="fc-argentina-pregunta">¿Cuántas regiones tiene Argentina?</h3>
+              <p>Tocá para ver la respuesta</p>
+            </div>
+            <div class="flashcard-cara flashcard-dorso">
+              <p id="fc-argentina-respuesta"><strong>5 regiones:</strong> NOA, NEA, Cuyo, Pampeana y Patagonia</p>
+            </div>
+          </div>
+        </div>
+        <div class="controles-flash">
+          <button class="btn-flash" onclick="flashAnterior('argentina')">←</button>
+          <div class="contador-flash"><span id="fc-argentina-num">1</span> / 6</div>
+          <button class="btn-flash" onclick="flashSiguiente('argentina')">→</button>
+        </div>
+      </div>
+
+      <div id="p-ar-3" class="panel">
+        <div class="quiz-pregunta">
+          <h4><span class="num">1</span>¿En qué región está la provincia de Buenos Aires?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-a1')">NOA</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-a1')">Cuyo</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-a1')">Pampeana</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-a1')">Patagonia</button>
+          </div>
+          <div class="feedback" id="feedback-a1"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">2</span>¿En qué región se produce la yerba mate?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, true, 'feedback-a2')">NEA (Noreste)</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-a2')">Patagonia</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-a2')">Cuyo</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-a2')">NOA</button>
+          </div>
+          <div class="feedback" id="feedback-a2"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">3</span>¿De qué región es famoso el vino?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-a3')">NEA</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-a3')">Cuyo</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-a3')">Patagonia</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-a3')">Pampeana</button>
+          </div>
+          <div class="feedback" id="feedback-a3"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">4</span>¿Qué región está más al sur de Argentina?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-a4')">NOA</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-a4')">Pampeana</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-a4')">Patagonia</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-a4')">Cuyo</button>
+          </div>
+          <div class="feedback" id="feedback-a4"></div>
+        </div>
+
+        <div class="quiz-pregunta">
+          <h4><span class="num">5</span>¿Qué es una región?</h4>
+          <div class="opciones">
+            <button class="opcion" onclick="responder(this, false, 'feedback-a5')">Una sola provincia</button>
+            <button class="opcion" onclick="responder(this, true, 'feedback-a5')">Un grupo de provincias con características parecidas</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-a5')">Un país pequeño</button>
+            <button class="opcion" onclick="responder(this, false, 'feedback-a5')">Un mapa</button>
+          </div>
+          <div class="feedback" id="feedback-a5"></div>
+        </div>
+
+        <button class="volver" style="background: var(--verde); color: white; margin-top: 10px;" onclick="completarTema('argentina')">✓ Marcar tema como estudiado</button>
+      </div>
+    `
+  },
+
+  repaso: {
+    titulo: "🏆 Repaso final - Modo prueba",
+    subtitulo: "Preguntas mezcladas de todos los temas. ¡Demostrá lo que sabés!",
+    contenido: `
+      <div class="burbuja-nutti" style="border-left-color: var(--chocolate-medio);">
+        <span class="etiqueta" style="color: var(--chocolate-medio);">Nutti dice:</span>
+        <p>Este es el modo <strong>simulacro de prueba</strong>. Tenés 10 preguntas mezcladas de todo lo que vimos. Después de cada una te explico por qué. ¡Vamos, Pichis, vos podés! 🐿️🍫</p>
+      </div>
+
+      <div class="quiz-pregunta">
+        <h4><span class="num">1</span>¿Cuáles son los puntos cardinales?</h4>
+        <div class="opciones">
+          <button class="opcion" onclick="responder(this, false, 'feedback-r1', 'Los 4 son: Norte, Sur, Este y Oeste.')">Arriba, abajo, derecha, izquierda</button>
+          <button class="opcion" onclick="responder(this, true, 'feedback-r1', '¡Exactamente! Son las 4 direcciones fijas que nunca cambian.')">Norte, Sur, Este y Oeste</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r1', 'Los puntos cardinales son los que están en la rosa de los vientos.')">Adelante, atrás, derecha, izquierda</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r1', 'Esos son los puntos intermedios. Los principales son N, S, E y O.')">Noreste, Noroeste, Sureste, Suroeste</button>
+        </div>
+        <div class="feedback" id="feedback-r1"></div>
+      </div>
+
+      <div class="quiz-pregunta">
+        <h4><span class="num">2</span>El sol sale por el ___ y se esconde por el ___</h4>
+        <div class="opciones">
+          <button class="opcion" onclick="responder(this, false, 'feedback-r2', 'Acordate: el sol SALE por el Este y se ESCONDE por el Oeste.')">Norte / Sur</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r2', 'Es al revés: sale por el Este, se esconde por el Oeste.')">Oeste / Este</button>
+          <button class="opcion" onclick="responder(this, true, 'feedback-r2', '¡Genial! El sol sale por el Este y se esconde por el Oeste.')">Este / Oeste</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r2', 'El sol no sale por el sur.')">Sur / Norte</button>
+        </div>
+        <div class="feedback" id="feedback-r2"></div>
+      </div>
+
+      <div class="quiz-pregunta">
+        <h4><span class="num">3</span>¿En qué continente vivís?</h4>
+        <div class="opciones">
+          <button class="opcion" onclick="responder(this, false, 'feedback-r3', 'Europa está al otro lado del océano Atlántico.')">Europa</button>
+          <button class="opcion" onclick="responder(this, true, 'feedback-r3', '¡Sí! Argentina está en América (más específicamente, en América del Sur).')">América</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r3', 'Asia es donde están China y Japón.')">Asia</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r3', 'África queda muy lejos de Argentina.')">África</button>
+        </div>
+        <div class="feedback" id="feedback-r3"></div>
+      </div>
+
+      <div class="quiz-pregunta">
+        <h4><span class="num">4</span>Los paralelos son líneas...</h4>
+        <div class="opciones">
+          <button class="opcion" onclick="responder(this, true, 'feedback-r4', '¡Exacto! Truco: Paralelos = Pisos (horizontales).')">Horizontales</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r4', 'Esas son los meridianos. Los paralelos van horizontales.')">Verticales</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r4', 'No, las líneas imaginarias son rectas.')">Onduladas</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r4', 'No, son rectas y horizontales.')">Diagonales</button>
+        </div>
+        <div class="feedback" id="feedback-r4"></div>
+      </div>
+
+      <div class="quiz-pregunta">
+        <h4><span class="num">5</span>¿Cuál es el meridiano más importante?</h4>
+        <div class="opciones">
+          <button class="opcion" onclick="responder(this, false, 'feedback-r5', 'Esa es la línea del Ecuador, pero es un PARALELO, no un meridiano.')">La línea del Ecuador</button>
+          <button class="opcion" onclick="responder(this, true, 'feedback-r5', '¡Correcto! Greenwich divide el mundo en hemisferios Este y Oeste.')">El Meridiano de Greenwich</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r5', 'Ese no es el más importante.')">El Trópico de Capricornio</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r5', 'No existe un meridiano con ese nombre.')">El Meridiano de Argentina</button>
+        </div>
+        <div class="feedback" id="feedback-r5"></div>
+      </div>
+
+      <div class="quiz-pregunta">
+        <h4><span class="num">6</span>¿Qué elemento del mapa explica qué significan los símbolos?</h4>
+        <div class="opciones">
+          <button class="opcion" onclick="responder(this, false, 'feedback-r6', 'El título dice el nombre del mapa, no qué son los símbolos.')">El título</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r6', 'La rosa de los vientos muestra los puntos cardinales.')">La rosa de los vientos</button>
+          <button class="opcion" onclick="responder(this, true, 'feedback-r6', '¡Exacto! La leyenda es como el diccionario del mapa.')">La leyenda</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r6', 'La escala mide distancias, no símbolos.')">La escala</button>
+        </div>
+        <div class="feedback" id="feedback-r6"></div>
+      </div>
+
+      <div class="quiz-pregunta">
+        <h4><span class="num">7</span>¿En qué provincia vivís?</h4>
+        <div class="opciones">
+          <button class="opcion" onclick="responder(this, false, 'feedback-r7', 'Córdoba también es de la Región Pampeana, pero vos vivís en Buenos Aires.')">Córdoba</button>
+          <button class="opcion" onclick="responder(this, true, 'feedback-r7', '¡Sí! Vivís en la provincia de Buenos Aires.')">Buenos Aires</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r7', 'Mendoza está en Cuyo.')">Mendoza</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r7', 'Misiones está en el NEA.')">Misiones</button>
+        </div>
+        <div class="feedback" id="feedback-r7"></div>
+      </div>
+
+      <div class="quiz-pregunta">
+        <h4><span class="num">8</span>La región Pampeana es famosa por...</h4>
+        <div class="opciones">
+          <button class="opcion" onclick="responder(this, false, 'feedback-r8', 'El petróleo es más típico de la Patagonia.')">El petróleo</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r8', 'El vino es de Cuyo.')">El vino</button>
+          <button class="opcion" onclick="responder(this, true, 'feedback-r8', '¡Genial! Soja, maíz, trigo y ganado vacuno son típicos de la Pampa.')">La soja, el maíz, el trigo y la carne</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r8', 'La yerba mate es del NEA.')">La yerba mate</button>
+        </div>
+        <div class="feedback" id="feedback-r8"></div>
+      </div>
+
+      <div class="quiz-pregunta">
+        <h4><span class="num">9</span>¿Qué instrumento usaban los antiguos exploradores para no perderse?</h4>
+        <div class="opciones">
+          <button class="opcion" onclick="responder(this, false, 'feedback-r9', 'El reloj mide el tiempo.')">El reloj</button>
+          <button class="opcion" onclick="responder(this, true, 'feedback-r9', '¡Sí! La brújula apunta siempre al Norte y ayuda a orientarse.')">La brújula</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r9', 'El termómetro mide la temperatura.')">El termómetro</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r9', 'La regla mide longitud.')">La regla</button>
+        </div>
+        <div class="feedback" id="feedback-r9"></div>
+      </div>
+
+      <div class="quiz-pregunta">
+        <h4><span class="num">10</span>Si un mapa tiene una escala "1:100.000", significa que...</h4>
+        <div class="opciones">
+          <button class="opcion" onclick="responder(this, false, 'feedback-r10', 'No, esos son números de la escala.')">El mapa tiene 100.000 ciudades</button>
+          <button class="opcion" onclick="responder(this, true, 'feedback-r10', '¡Sí! La escala numérica indica cuántas veces se redujo la realidad.')">La realidad se redujo 100.000 veces para entrar en el papel</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r10', 'No tiene que ver con dinero.')">Costó 100.000 pesos</button>
+          <button class="opcion" onclick="responder(this, false, 'feedback-r10', 'Esa es la escala gráfica, no la numérica.')">El mapa mide 100.000 km</button>
+        </div>
+        <div class="feedback" id="feedback-r10"></div>
+      </div>
+
+      <div style="text-align: center; margin-top: 30px;">
+        <button class="volver" style="background: linear-gradient(135deg, var(--amarillo), var(--naranja)); color: white; font-size: 16px; padding: 14px 28px;" onclick="celebrarFinal()">🏆 ¡Terminé el repaso!</button>
+      </div>
+    `
+  }
+};
+
+// ============= FLASHCARDS POR TEMA =============
+const flashcards = {
+  cardinales: [
+    {q: "¿Cuáles son los puntos cardinales?", a: "Son el <strong>Norte, Sur, Este y Oeste</strong>. Son 4 direcciones fijas que no se cambian."},
+    {q: "¿Por dónde sale el sol?", a: "El sol sale por el <strong>ESTE</strong> y se esconde por el <strong>OESTE</strong>. ☀️"},
+    {q: "¿Para qué sirve la Rosa de los Vientos?", a: "Sirve para <strong>identificar los puntos cardinales</strong> en un mapa. Tiene forma de estrella dentro de un círculo. 🌹"},
+    {q: "¿Qué hace una brújula?", a: "Es un instrumento que nos <strong>ayuda a saber dónde estamos</strong>. Su aguja siempre apunta al Norte. 🧭"},
+    {q: "¿Los puntos cardinales cambian?", a: "<strong>NO, son fijos.</strong> No importa hacia dónde mires: el Norte siempre va a estar en el mismo lugar."}
+  ],
+  ubicacion: [
+    {q: "¿Cómo nos orientamos en el espacio?", a: "Usamos <strong>adelante, atrás, derecha e izquierda</strong> en relación a hacia dónde miramos."},
+    {q: "¿La derecha y la izquierda son fijas?", a: "<strong>NO</strong>. Cambian según hacia dónde te das vuelta. Por eso son distintas de los puntos cardinales."},
+    {q: "¿Qué es un plano?", a: "Es un <strong>dibujo de un lugar visto desde arriba</strong>. Sirve para ubicar objetos con coordenadas."},
+    {q: "¿Qué es un itinerario?", a: "Son <strong>instrucciones para llegar a un lugar</strong>, como '3 pasos al norte, 2 al este'. ¡Como un mapa del tesoro!"}
+  ],
+  planisferio: [
+    {q: "¿Cuáles son los 6 continentes?", a: "<strong>América, Europa, Asia, África, Oceanía y Antártida</strong>"},
+    {q: "¿Cuáles son los océanos?", a: "<strong>Atlántico, Pacífico, Índico, Glacial Ártico y Glacial Antártico</strong> 🌊"},
+    {q: "¿En qué continente está Argentina?", a: "Argentina está en <strong>América del Sur</strong>."},
+    {q: "¿En qué zona del planeta estamos?", a: "Estamos en el <strong>sur</strong> y en el <strong>occidente</strong> del planeta."},
+    {q: "¿Qué es un planisferio?", a: "Es un <strong>mapa de toda la Tierra</strong> dibujado en plano (no en una pelota). 🌎"}
+  ],
+  lineas: [
+    {q: "¿Qué son los paralelos?", a: "Son <strong>líneas HORIZONTALES</strong> imaginarias que dividen el mundo. El más importante es la <strong>línea del Ecuador</strong>."},
+    {q: "¿Qué son los meridianos?", a: "Son <strong>líneas VERTICALES</strong> imaginarias que dividen el mundo. El más importante es el <strong>Meridiano de Greenwich</strong>."},
+    {q: "¿Para qué sirven las líneas imaginarias?", a: "Para <strong>encontrar las coordenadas</strong> de cualquier ubicación en el planeta."},
+    {q: "¿Cuál es el paralelo más importante?", a: "La <strong>línea del Ecuador</strong>, que divide el mundo en Hemisferio Norte y Hemisferio Sur."},
+    {q: "¿Cuál es el meridiano más importante?", a: "El <strong>Meridiano de Greenwich</strong>, que divide el mundo en Hemisferio Este y Hemisferio Oeste."}
+  ],
+  elementos: [
+    {q: "¿Qué es la leyenda de un mapa?", a: "Muestra el <strong>significado de los símbolos</strong> del mapa. Es como el diccionario del mapa."},
+    {q: "¿Qué es el título de un mapa?", a: "Indica el <strong>nombre del territorio</strong> que representa y el <strong>tipo</strong> de mapa."},
+    {q: "¿Qué es la Rosa de los Vientos en un mapa?", a: "Sirve para identificar los <strong>puntos cardinales</strong> (Norte, Sur, Este, Oeste)."},
+    {q: "¿Qué es la escala gráfica?", a: "Es una <strong>barra dividida en segmentos</strong> que indica los kilómetros que mide cada segmento en la realidad."},
+    {q: "¿Qué es la escala numérica?", a: "Muestra <strong>cuántas veces se redujo la Tierra</strong> para entrar en el mapa. Ej: 1:200.000 = se redujo 200.000 veces."},
+    {q: "¿Qué es la escala cromática?", a: "Es una <strong>barra de colores</strong> que indica alturas (montañas) y profundidades (océanos)."},
+    {q: "¿Qué es un mapa ampliado?", a: "Es un <strong>mapa más pequeño</strong> que muestra qué parte del planeta estamos viendo."}
+  ],
+  argentina: [
+    {q: "¿Cuántas regiones tiene Argentina?", a: "Tiene <strong>5 regiones</strong>: NOA, NEA, Cuyo, Pampeana y Patagonia."},
+    {q: "¿En qué región vivís vos?", a: "En la <strong>Región Pampeana</strong>, en la provincia de Buenos Aires."},
+    {q: "¿De qué región es el vino y la vid?", a: "De <strong>Cuyo</strong> (Mendoza, San Juan, San Luis). 🍇"},
+    {q: "¿De qué región es la yerba mate?", a: "Del <strong>NEA</strong> (Misiones, Corrientes, Chaco, Formosa). 🧉"},
+    {q: "¿Qué se produce en la Patagonia?", a: "<strong>Petróleo, gas, lana, frutas y turismo</strong>. 🐧"},
+    {q: "¿Qué se produce en la región Pampeana?", a: "<strong>Soja, maíz, trigo y ganado vacuno</strong> (carne y leche). 🌾🐄"}
+  ]
+};
+
+// ============= ESTADO FLASHCARDS =============
+const flashIndex = {};
+Object.keys(flashcards).forEach(t => flashIndex[t] = 0);
+
+// ============= JUEGO PUNTOS CARDINALES =============
+const puntosObjetivo = ['N', 'S', 'E', 'O', 'N', 'E', 'S', 'O'];
+let puntosObjetivoIdx = 0;
+const nombresPuntos = {N: 'NORTE', S: 'SUR', E: 'ESTE', O: 'OESTE'};
+const rotaciones = {E: 0, S: 90, O: 180, N: -90};
+
+function tocarPunto(punto) {
+  const objetivo = puntosObjetivo[puntosObjetivoIdx];
+  const flecha = document.getElementById('compass-flecha');
+  flecha.style.transform = `translateY(-50%) rotate(${rotaciones[punto]}deg)`;
+
+  document.querySelectorAll('.compass-punto').forEach(p => p.classList.remove('activo'));
+  document.querySelector(`.compass-${punto}`).classList.add('activo');
+
+  const resultado = document.getElementById('resultado-compass');
+  if (punto === objetivo) {
+    resultado.innerHTML = '✅ ¡Muy bien, Pichis!';
+    resultado.style.color = 'var(--verde)';
+    sumarPuntos(2);
+    setTimeout(() => {
+      puntosObjetivoIdx = (puntosObjetivoIdx + 1) % puntosObjetivo.length;
+      const siguiente = puntosObjetivo[puntosObjetivoIdx];
+      document.getElementById('instruccion-compass').innerHTML = `Tocá el <strong>${nombresPuntos[siguiente]}</strong>`;
+      resultado.innerHTML = '';
+      document.querySelectorAll('.compass-punto').forEach(p => p.classList.remove('activo'));
+    }, 1200);
+  } else {
+    resultado.innerHTML = `❌ Ese era el ${nombresPuntos[punto]}. ¡Probá otra vez!`;
+    resultado.style.color = 'var(--rosa)';
+  }
+}
+
+// ============= FUNCIONES =============
+function abrirTema(tema) {
+  document.getElementById('vista-menu').style.display = 'none';
+  document.getElementById('vista-tema').classList.add('activo');
+  document.getElementById('contenido-tema').innerHTML = `
+    <h2>${temas[tema].titulo}</h2>
+    <p class="subtitulo">${temas[tema].subtitulo}</p>
+    ${temas[tema].contenido}
+  `;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function volverAlMenu() {
+  document.getElementById('vista-menu').style.display = 'block';
+  document.getElementById('vista-tema').classList.remove('activo');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function cambiarPestaña(btn, panelId) {
+  // Encontrar el contenedor de pestañas más cercano
+  const contenedor = btn.closest('.vista-tema');
+  contenedor.querySelectorAll('.pestaña').forEach(p => p.classList.remove('activa'));
+  contenedor.querySelectorAll('.panel').forEach(p => p.classList.remove('activo'));
+  btn.classList.add('activa');
+  document.getElementById(panelId).classList.add('activo');
+}
+
+function responder(btn, esCorrecto, feedbackId, mensajeCustom) {
+  const opciones = btn.parentElement.querySelectorAll('.opcion');
+  opciones.forEach(o => o.disabled = true);
+  const feedback = document.getElementById(feedbackId);
+
+  if (esCorrecto) {
+    btn.classList.add('correcta');
+    feedback.className = 'feedback bien mostrar';
+    feedback.innerHTML = '🎉 ' + (mensajeCustom || '¡Muy bien, Pichis! Esa es la respuesta correcta.');
+    sumarPuntos(5);
+  } else {
+    btn.classList.add('incorrecta');
+    const correctas = btn.parentElement.querySelectorAll('.opcion');
+    correctas.forEach(o => {
+      if (o.getAttribute('onclick').includes('true')) o.classList.add('correcta');
+    });
+    feedback.className = 'feedback mal mostrar';
+    feedback.innerHTML = '💭 ' + (mensajeCustom || 'No fue esa. Mirá cuál era la correcta y leé otra vez la explicación.');
+  }
+}
+
+function flashSiguiente(tema) {
+  const flash = flashcards[tema];
+  flashIndex[tema] = (flashIndex[tema] + 1) % flash.length;
+  actualizarFlash(tema);
+}
+function flashAnterior(tema) {
+  const flash = flashcards[tema];
+  flashIndex[tema] = (flashIndex[tema] - 1 + flash.length) % flash.length;
+  actualizarFlash(tema);
+}
+function actualizarFlash(tema) {
+  const idx = flashIndex[tema];
+  const flash = flashcards[tema];
+  document.getElementById(`fc-${tema}-pregunta`).innerHTML = flash[idx].q;
+  document.getElementById(`fc-${tema}-respuesta`).innerHTML = flash[idx].a;
+  document.getElementById(`fc-${tema}-num`).textContent = idx + 1;
+  // Resetear el volteo
+  const fc = document.querySelector(`#fc-${tema}-pregunta`).closest('.flashcard');
+  if (fc) fc.classList.remove('volteada');
+}
+
+function sumarPuntos(p) {
+  puntaje += p;
+  document.getElementById('puntaje').textContent = puntaje;
+  // Animación
+  const puntajeEl = document.querySelector('.puntaje-flotante');
+  puntajeEl.style.transform = 'scale(1.2)';
+  setTimeout(() => puntajeEl.style.transform = 'scale(1)', 200);
+}
+
+function completarTema(tema) {
+  if (!temasCompletados.has(tema)) {
+    temasCompletados.add(tema);
+    sumarPuntos(20);
+    actualizarProgreso();
+    mostrarCelebracion('¡Tema completado!', `Sumaste 20 avellanas bonus 🌰. Llevás ${temasCompletados.size} de ${totalTemas} temas estudiados. ¡Sos una crack, Pichis!`, '🐿️');
+    // Marcar tarjeta en menú
+    const tarjeta = document.querySelector(`[data-tema="${tema}"]`);
+    if (tarjeta) tarjeta.classList.add('completado');
+  } else {
+    mostrarCelebracion('Ya completaste este tema', 'Pero está buenísimo que repases. ¡Repasar es como untar más Nutella en el pan! 🍞', '🌟');
+  }
+}
+
+function actualizarProgreso() {
+  const pct = (temasCompletados.size / totalTemas) * 100;
+  document.getElementById('progreso-general').style.width = pct + '%';
+}
+
+function mostrarCelebracion(titulo, mensaje, emoji) {
+  document.getElementById('cel-titulo').textContent = titulo;
+  document.getElementById('cel-mensaje').textContent = mensaje;
+  document.getElementById('cel-emoji').textContent = emoji || '🎉';
+  document.getElementById('celebracion').classList.add('activa');
+}
+
+function cerrarCelebracion() {
+  document.getElementById('celebracion').classList.remove('activa');
+}
+
+function celebrarFinal() {
+  // Contar respuestas correctas del repaso
+  const correctas = document.querySelectorAll('.vista-tema.activo .opcion.correcta').length;
+  // En realidad esto contará tanto correctas como las que se marcaron correctas al fallar
+  // Mejor contamos feedback "bien" visibles
+  const bien = document.querySelectorAll('.vista-tema.activo .feedback.bien.mostrar').length;
+  const total = 10;
+  let mensaje, emoji;
+  if (bien === total) {
+    mensaje = `¡PERFECTO! ${bien}/${total} respuestas correctas. ¡Estás listísima para la prueba! 🏆`;
+    emoji = '🏆';
+  } else if (bien >= 8) {
+    mensaje = `¡Muy bien! ${bien}/${total} correctas. Repasá las que fallaste y vas a estar perfecta.`;
+    emoji = '🌟';
+  } else if (bien >= 5) {
+    mensaje = `${bien}/${total} correctas. Vas bien, pero repasá los temas un poco más antes de la prueba.`;
+    emoji = '💪';
+  } else {
+    mensaje = `${bien}/${total} correctas. Volvé a estudiar los temas con calma. ¡Vos podés, Pichis!`;
+    emoji = '📚';
+  }
+  mostrarCelebracion('¡Terminaste el repaso!', mensaje, emoji);
+}
+
+// ============= RESET =============
+function confirmarReset() {
+  document.getElementById('cel-emoji').textContent = '🔄';
+  document.getElementById('cel-titulo').textContent = '¿Empezar de nuevo?';
+  document.getElementById('cel-mensaje').textContent = 'Se van a borrar tus puntos y los temas completados. ¿Querés volver a empezar?';
+  // Reemplazar botón con cancelar + confirmar
+  const caja = document.querySelector('.celebracion-caja');
+  const botones = caja.querySelector('.btn-cerrar');
+  botones.outerHTML = `
+    <button class="btn-cancelar" onclick="cerrarCelebracion(); restaurarBotonCerrar();">Cancelar</button>
+    <button class="btn-cerrar" onclick="resetearTodo(); restaurarBotonCerrar();">Sí, empezar de nuevo</button>
+  `;
+  document.getElementById('celebracion').classList.add('activa');
+}
+
+function restaurarBotonCerrar() {
+  const caja = document.querySelector('.celebracion-caja');
+  const cancelar = caja.querySelector('.btn-cancelar');
+  const cerrar = caja.querySelector('.btn-cerrar');
+  if (cancelar) cancelar.remove();
+  if (cerrar) {
+    cerrar.textContent = '¡Seguir!';
+    cerrar.setAttribute('onclick', 'cerrarCelebracion()');
+  }
+}
+
+function resetearTodo() {
+  // Resetear puntaje
+  puntaje = 0;
+  document.getElementById('puntaje').textContent = '0';
+
+  // Resetear temas completados
+  temasCompletados.clear();
+  document.querySelectorAll('.tarjeta-tema').forEach(t => t.classList.remove('completado'));
+
+  // Resetear barra de progreso
+  document.getElementById('progreso-general').style.width = '0%';
+
+  // Resetear flashcards
+  Object.keys(flashIndex).forEach(t => flashIndex[t] = 0);
+
+  // Resetear juego de brújula
+  puntosObjetivoIdx = 0;
+
+  // Si estamos en un tema, volver al menú
+  if (document.getElementById('vista-tema').classList.contains('activo')) {
+    volverAlMenu();
+  }
+
+  // Mostrar confirmación rápida
+  setTimeout(() => {
+    mostrarCelebracion('¡Frasco vacío!', 'Empezamos de nuevo, Pichis. ¡A llenar el frasco de avellanas! 🌰🍫', '🐿️');
+  }, 300);
+}
+
+// ============= EVENTOS =============
+document.querySelectorAll('.tarjeta-tema').forEach(t => {
+  t.addEventListener('click', () => abrirTema(t.dataset.tema));
+});
+
+// Cerrar celebración con clic fuera
+document.getElementById('celebracion').addEventListener('click', (e) => {
+  if (e.target.id === 'celebracion') cerrarCelebracion();
+});
+</script>
+
+</body>
+</html>
